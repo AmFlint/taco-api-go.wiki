@@ -1,7 +1,7 @@
 ### Delete a Task
 
 ### URL
-http://localhost/boards/{boardId}/tasks/{taskId}
+http://localhost/boards/{boardId}/lists/{listId}/tasks/{taskId}/
 
 ### Http Method
 DELETE
@@ -13,30 +13,18 @@ None.
 ### Http Status Codes
 - 404: Task not found
 
-### Request 
-- Request 
+### Request
+- Request
 ```bash
-curl -X DELETE http://localhost/boards/1/tasks/5a9465fccc5ed004f4067972
+curl -X DELETE http://localhost/boards/5a9441f747845e001c5e47d3/lists/5a9441f747845e001c5e47d3/tasks/5ae5be163f149378e52f7e35
 ```
 - Response
 ```json
 {
-    "boards": {
-        "1": {
-            "tasks": [
-                {
-                    "_id": "5a9465fccc5ed004f4067972",
-                    "updated_at": "2018-02-26T19:54:36.136Z",
-                    "created_at": "2018-02-26T19:54:36.136Z",
-                    "title": "Create Back-end Endpoint for Subtasks",
-                    "description": "Create action for listing subtasks inside controller, verify parent tasks exist and return the given subtasks with right REST response",
-                    "__v": 0,
-                    "subtasks": [],
-                    "points": 13
-                }
-            ]
-        }
-    }
-}
+  "taskId": "5ae5be163f149378e52f7e35",
+  "title": "updated title",
+  "description": "Create action for listing subtasks inside controller, verify parent tasks exist and return the given subtasks with right REST response",
+  "status": false,
+  "points": 17
+},
 ```
-

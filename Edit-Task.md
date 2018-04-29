@@ -1,7 +1,7 @@
 ### Edit a task
 
 ### URL
-http://localhost/boards/{boardId}/tasks/{taskId}
+http://localhost/boards/{boardId}/lists/{listId}/tasks/{taskId}
 
 ### Http Method
 PUT
@@ -18,34 +18,21 @@ None.
 
 - `title`: string - The title of the task
 - `description`: string - The description of the task
-- `points`: integer | default 0 - the number of story points assigned to the task
-- `status`: string | enum ('pending', 'in progress', 'done') - the status of the task
+- `points`: float | default 0 - the number of story points assigned to the task
+- `status`: boolean | default to false - the status of the task
 
-### Request 
+### Request
 - Request with Valid Informations
 ```bash
-curl -H "Content-Type: application/json" -X PUT -d '{"title":"As a User I can create subtask", "points": 9, "description":"Create form subtask", "status": "done"}' http://localhost/boards/1/tasks/5a951e7564a83d00c651a286
+curl -H "Content-Type: application/json" -X PUT -d '{"title":"updated title", "points": 17}' http://localhost/boards/1/tasks/5a951e7564a83d00c651a286
 ```
 - Response
 ```json
 {
-    "boards": {
-        "1": {
-            "tasks": [
-                {
-                    "_id": "5a951e7564a83d00c651a286",
-                    "updated_at": "2018-02-27T09:05:40.516Z",
-                    "created_at": "2018-02-27T09:01:41.107Z",
-                    "title": "As a User I can create subtask",
-                    "description": "Create form subtask",
-                    "__v": 0,
-                    "subtasks": [],
-                    "status": "done",
-                    "points": 9
-                }
-            ]
-        }
-    }
+    "taskId": "5ae5be163f149378e52f7e35",
+    "title": "updated title",
+    "description": "Create action for listing subtasks inside controller, verify parent tasks exist and return the given subtasks with right REST response",
+    "status": false,
+    "points": 17
 }
 ```
-
