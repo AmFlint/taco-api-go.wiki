@@ -1,1 +1,1 @@
-Welcome to the taco-api-go wiki!
+Welcome to the taco-api wiki!
